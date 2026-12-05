@@ -1,5 +1,6 @@
 from app.db import 连接
 from app.modules import 教索栈
+from app.modules import torque_latch_gate
 
 空桩说明 = {
     "半截录点回滚": "空桩待实装",
@@ -40,5 +41,9 @@ def 初始化库() -> None:
             教索栈.清场归零(c)
         else:
             c.commit()
+        # 力矩闩模块：建表 → 传感册/关节态/教索核三页齐了才挂 → 种子。
+        torque_latch_gate.初始化(c)
+        torque_latch_gate.挂模块(c, ["传感册", "关节态", "教索核"])
+        torque_latch_gate.种子(c)
     finally:
         c.close()
